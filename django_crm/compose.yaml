@@ -1,0 +1,40 @@
+services:
+  server:
+    build:
+      context: .
+    ports:
+      - "8001:8001"
+    # Mount the project directory into the container for development so code changes
+    # on the host are visible inside the container and Django's runserver can reload.
+    volumes:
+      - ./:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # App-level DB configuration (your request)
+      USER: "postgres"
+      PASSWORD: "postgres"
+      HOST: "db"
+      NAME: "crm_db"
+      PORT: "5432"
+
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+      POSTGRES_DB: "crm_db"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+ 
+volumes:
+  db-data:

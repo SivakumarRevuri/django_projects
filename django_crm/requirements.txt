@@ -1,0 +1,4 @@
+Django==5.2
+django-crispy-forms==2.5
+crispy-bootstrap5==2025.6
+psycopg[binary]==3.2.13
