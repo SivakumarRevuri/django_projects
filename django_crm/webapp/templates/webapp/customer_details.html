@@ -1,0 +1,44 @@
+{%extends 'webapp/base.html'%}
+
+{%block title%} Customer Details - ProjectX{%endblock%}
+
+{%block content%}
+    <h3>Customer Details</h3>
+    <br/>
+    <div class="card">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">First Name:</dt>
+                <dd class="col-sm-9">{{ customer.first_name }}</dd>
+
+                <dt class="col-sm-3">Last Name:</dt>
+                <dd class="col-sm-9">{{ customer.last_name }}</dd>
+
+                <dt class="col-sm-3">Email:</dt>
+                <dd class="col-sm-9">{{ customer.email }}</dd>
+
+                <dt class="col-sm-3">Phone:</dt>
+                <dd class="col-sm-9">{{ customer.phone }}</dd>
+
+                <dt class="col-sm-3">Address:</dt>
+                <dd class="col-sm-9">{{ customer.address|default:"N/A" }}</dd>
+
+                <dt class="col-sm-3">Country:</dt>
+                <dd class="col-sm-9">{{ customer.country|default:"N/A" }}</dd>
+
+                <dt class="col-sm-3">Created At:</dt>
+                <dd class="col-sm-9">{{ customer.created_at|date:"Y-m-d H:i" }}</dd>
+
+                <dt class="col-sm-3">Updated At:</dt>
+                <dd class="col-sm-9">{{ customer.updated_at|date:"Y-m-d H:i" }}</dd>
+
+                <dt class="col-sm-3">Updated By:</dt>
+                <dd class="col-sm-9">{% if customer.updated_by %}{{ customer.updated_by.get_full_name|default:customer.updated_by.username }}{% else %}N/A{% endif %}</dd>
+            </dl>
+        </div>
+    </div>
+    <br/>
+    <a href="{% url 'customer_update' customer.pk %}" class="btn btn-warning">Edit</a>
+    <a href="{% url 'customer_delete' customer.pk %}" class="btn btn-danger">Delete</a>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back</a>
+{%endblock%}

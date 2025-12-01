@@ -1,0 +1,14 @@
+{%extends 'webapp/base.html'%}
+
+{%block title%} Customer Form - ProjectX{%endblock%}
+
+{%block content%}
+    <h3>{% if customer %}Edit{% else %}Create{% endif %} Customer</h3>
+    <br/>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">{% if customer %}Update{% else %}Create{% endif %} Customer</button>
+        <a href="{% url 'customer_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+{%endblock%}
